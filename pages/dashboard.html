@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4e2132"><title>AdminFlow — Tableau de bord</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/dashboard.css"><script src="../js/dashboard.js" defer></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <a class="brand" href="#"><img class="logo-img" src="../assets/logo.svg" alt="" width="39" height="39"><span>Admin<span class="brand-accent">Flow</span><small>ESPACE DE TRAVAIL</small></span></a>
+ <p class="nav-caption">MENU PRINCIPAL</p>
+ <nav>
+  <a class="nav-link active" href="dashboard.html"><span>▦</span> Tableau de bord</a>
+  <a class="nav-link" href="documents.html"><span>▤</span> Documents</a>
+  <a class="nav-link" href="calendar.html"><span>▣</span> Calendrier</a>
+  <a class="nav-link" href="assistant.html"><span>✧</span> Assistant</a>
+  <a class="nav-link" href="../index.html"><span>⌂</span> Accueil</a>
+ </nav>
+ <div class="side-bottom">
+  <div class="help"><b>✦ Un espace pour avancer</b><p>Organisez vos tâches et gardez le cap sur vos priorités.</p><a href="#tasks">Voir mes tâches →</a></div>
+  <div class="profile"><div class="avatar">AM</div><div><b>Alex Martin</b><small>Administrateur</small></div></div>
+ </div>
+</aside>
+<main class="main">
+ <header class="topbar"><button class="menu-button" id="menu-button" aria-label="Ouvrir le menu">☰</button><div class="crumb">Espace de travail <span>/</span> <b>Tableau de bord</b></div><div class="top-right"><span id="today"></span><span class="avatar small">AM</span></div></header>
+ <div class="content">
+  <section class="welcome"><div><p class="eyebrow">VOTRE ESPACE DE PILOTAGE</p><h1>Bonjour Alex <span>✦</span></h1><p>Voici un aperçu de votre activité. Prêt à faire avancer vos projets ?</p></div><button class="btn primary" id="add-top">＋ Nouvelle tâche</button></section>
+  <section class="stats">
+   <article class="stat"><div class="stat-head">Total des tâches <i class="purple">▤</i></div><strong id="total">0</strong><small>● Toutes vos tâches</small></article>
+   <article class="stat"><div class="stat-head">À faire <i class="blue">◷</i></div><strong id="todo">0</strong><small>● En attente de démarrage</small></article>
+   <article class="stat"><div class="stat-head">En cours <i class="orange">↗</i></div><strong id="doing">0</strong><small>● Travail en progression</small></article>
+   <article class="stat"><div class="stat-head">Terminées <i class="green">✓</i></div><strong id="done">0</strong><small>● Objectifs accomplis</small></article>
+  </section>
+  <section class="overview">
+   <article class="panel"><div class="panel-head"><div><p class="eyebrow">VOTRE AVANCEMENT</p><h2>Progression générale</h2></div><span class="tag">En temps réel</span></div>
+    <div class="progress-area"><div class="ring" id="ring"><div><b id="percent">0%</b><small>complété</small></div></div><div class="legend"><p><i class="dot d-done"></i>Terminées <b id="legend-done">0</b></p><p><i class="dot d-doing"></i>En cours <b id="legend-doing">0</b></p><p><i class="dot d-todo"></i>À faire <b id="legend-todo">0</b></p></div></div>
+   </article>
+   <article class="panel"><div class="panel-head"><div><p class="eyebrow">GARDEZ LE CAP</p><h2>Priorités à surveiller</h2></div><span class="spark">↗</span></div><div class="priority-count"><span>!</span><div><b id="high-count">0 tâche</b><small>avec une priorité haute</small></div></div><p class="tip">Un petit pas chaque jour fait avancer les grands projets. Concentrez-vous sur l'essentiel.</p><button class="link-button" id="show-high">Voir les priorités →</button></article>
+  </section>
+  <section class="panel upcoming-panel" id="upcoming">
+   <div class="panel-head"><div><p class="eyebrow">NE RIEN OUBLIER</p><h2>Échéances à venir</h2></div><span class="tag" id="upcoming-count">0</span></div>
+   <ul class="upcoming-list" id="upcoming-list"></ul>
+   <p class="muted" id="upcoming-empty" hidden>Aucune échéance à venir. Ajoutez une date à vos tâches.</p>
+  </section>
+  <section class="panel task-panel" id="tasks">
+   <div class="task-heading"><div><p class="eyebrow">ORGANISEZ VOTRE QUOTIDIEN</p><h2>Mes tâches</h2><p class="muted">Retrouvez et gérez toutes vos tâches au même endroit.</p></div><button class="btn primary" id="add-main">＋ Ajouter une tâche</button></div>
+   <div class="toolbar"><label class="search">⌕ <input id="search" type="search" placeholder="Rechercher une tâche..." aria-label="Rechercher une tâche"></label><select id="status-filter" aria-label="Filtrer par statut"><option value="all">Tous les statuts</option><option>À faire</option><option>En cours</option><option>Terminée</option></select><select id="priority-filter" aria-label="Filtrer par priorité"><option value="all">Toutes les priorités</option><option>Haute</option><option>Moyenne</option><option>Basse</option></select></div>
+   <div class="table-wrap"><table><thead><tr><th>TÂCHE</th><th>ÉCHÉANCE</th><th>PRIORITÉ</th><th>STATUT</th><th class="right">ACTIONS</th></tr></thead><tbody id="task-list"></tbody></table>
+    <div class="empty" id="empty" hidden><div>▤</div><b>Aucune tâche trouvée</b><p>Modifiez vos filtres ou ajoutez une nouvelle tâche.</p><button class="btn secondary" id="empty-add">Créer une tâche</button></div>
+   </div><div class="table-foot"><span id="count">0 tâche</span><button class="link-button" id="reset">Réinitialiser les filtres</button></div>
+  </section>
+  <footer>© 2026 AdminFlow <span>Moins d'administratif, plus de productivité.</span></footer>
+ </div>
+</main>
+</div>
+<div class="backdrop" id="modal" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+ <div class="dialog-head"><div><p class="eyebrow">GESTION DES TÂCHES</p><h2 id="modal-title">Ajouter une tâche</h2></div><button class="close" id="close" aria-label="Fermer">×</button></div>
+ <form id="task-form"><input id="task-id" type="hidden">
+  <label>Nom de la tâche <em>*</em><input id="title" maxlength="90" required placeholder="Ex. Envoyer une facture"></label>
+  <label>Description<textarea id="description" rows="3" maxlength="300" placeholder="Ajoutez quelques détails (facultatif)"></textarea></label>
+  <div class="form-row"><label>Date d'échéance<input id="date" type="date"></label><label>Priorité<select id="priority"><option>Moyenne</option><option>Haute</option><option>Basse</option></select></label></div>
+  <label>Statut<select id="status"><option>À faire</option><option>En cours</option><option>Terminée</option></select></label>
+  <div class="dialog-actions"><button class="btn secondary" id="cancel" type="button">Annuler</button><button class="btn primary" type="submit">Enregistrer la tâche</button></div>
+ </form>
+</section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
