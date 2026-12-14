@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdminFlow — Documents</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/global.css"><link rel="stylesheet" href="../css/documents.css"></head>
+<body data-page="documents"><aside class="sidebar" id="sidebar"></aside>
+<main class="main"><header class="topbar"><button class="menu-button" id="menu-button" aria-label="Menu">☰</button><b>Documents</b></header>
+<div class="content">
+ <h1>Documents</h1><p class="muted">Classez vos documents et générez un courrier, un devis ou une facture fictifs.</p>
+ <div class="grid2">
+  <section class="panel"><h2>Générer un document</h2>
+   <form id="doc-form">
+    <label>Type</label><select id="doc-type"><option>Courrier</option><option>Facture</option><option>Devis</option></select>
+    <label>Destinataire</label><input id="doc-to" required maxlength="50" placeholder="Société Martin">
+    <label>Objet</label><input id="doc-subject" required maxlength="80" placeholder="Demande de renseignements">
+    <label>Montant en € (facture / devis)</label><input id="doc-amount" type="number" min="0" step="0.01">
+    <button class="btn primary">Générer et enregistrer</button>
+   </form></section>
+  <section class="panel"><h2>Aperçu</h2><pre id="preview" class="preview">Cliquez sur « Voir » pour afficher un document.</pre></section>
+ </div>
+ <section class="panel"><h2>Bibliothèque</h2>
+  <div class="grid2"><div><label>Recherche</label><input id="doc-search" placeholder="Rechercher par titre…"></div>
+  <div><label>Catégorie</label><select id="doc-filter"><option value="">Toutes</option><option>Courrier</option><option>Facture</option><option>Devis</option></select></div></div>
+  <div id="doc-list"></div>
+ </section>
+</div></main>
+<script src="../js/storage.js"></script><script src="../js/navigation.js"></script><script src="../js/documents.js"></script>
+</body></html>
