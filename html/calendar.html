@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdminFlow — Calendrier</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/global.css"><link rel="stylesheet" href="../css/calendar.css"></head>
+<body data-page="calendar"><aside class="sidebar" id="sidebar"></aside>
+<main class="main"><header class="topbar"><button class="menu-button" id="menu-button" aria-label="Menu">☰</button><b>Calendrier</b></header>
+<div class="content">
+ <h1>Calendrier</h1><p class="muted">Vos rendez-vous et les échéances de vos tâches.</p>
+ <section class="panel">
+  <div class="cal-head"><button class="btn" id="prev">←</button><h2 id="month-title"></h2><button class="btn" id="next">→</button></div>
+  <div class="cal-grid cal-names"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+  <div class="cal-grid" id="cal-grid"></div>
+  <p class="muted"><span class="chip event">Événement</span> <span class="chip task">Échéance d'une tâche</span></p>
+ </section>
+ <div class="grid2">
+  <section class="panel"><h2>Ajouter un événement</h2>
+   <form id="event-form"><label>Titre</label><input id="event-title" required maxlength="60"><label>Date</label><input id="event-date" type="date" required><button class="btn primary">Ajouter</button></form></section>
+  <section class="panel"><h2>Mes événements</h2><div id="event-list"></div></section>
+ </div>
+</div></main>
+<script src="../js/storage.js"></script><script src="../js/navigation.js"></script><script src="../js/calendar.js"></script>
+</body></html>
