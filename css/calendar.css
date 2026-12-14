@@ -1,0 +1,10 @@
+/* CALENDAR.CSS — styles du calendrier. Responsable : Salma */
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.cal-head h2{margin:0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-names span{text-align:center;font-size:11px;font-weight:700;color:var(--muted)}
+.day{min-height:78px;border:1px solid var(--line);border-radius:8px;padding:5px;font-size:11px;overflow:hidden}
+.day.empty{border:0}.day.today{border-color:var(--indigo);background:#fff0f5}
+.chip{display:block;margin-top:3px;padding:2px 5px;border-radius:5px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.event{background:#ffe8f0;color:#9f053a}.chip.task{background:#fdf0d5;color:#a86300}
+p .chip{display:inline-block}
+@media(max-width:600px){.day{min-height:52px;padding:3px}.chip{font-size:0;height:6px;padding:0}p .chip{font-size:10px;height:auto;padding:2px 5px}}
