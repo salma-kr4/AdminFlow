@@ -1,0 +1,7 @@
+/* ASSISTANT.CSS — styles de la discussion. Responsable : Adam */
+.chat{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:6px 2px 12px}
+.msg{max-width:78%;padding:10px 13px;border-radius:12px;line-height:1.5;white-space:pre-wrap}
+.msg.bot{background:#f4f3f2;align-self:flex-start}.msg.user{background:var(--indigo);color:#fff;align-self:flex-end}
+.suggestions{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chat-form{display:flex;gap:8px}.chat-form input{margin:0}
+@media(max-width:600px){.msg{max-width:92%}}
